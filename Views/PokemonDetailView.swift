@@ -56,7 +56,7 @@ struct PokemonDetailView: View {
                                 Text("#\(String(format: "%03d", pokemon.id))")
                                     .font(.title2)
                                     .foregroundColor(.secondary)
-                            }.focusable()
+                            }
                             
                             // Types
                             HStack {
@@ -71,7 +71,7 @@ struct PokemonDetailView: View {
                                         .background(Color.blue.opacity(0.2))
                                         .cornerRadius(8)
                                 }
-                            }.focusable()
+                            }
                             
                             // Physical characteristics
                             VStack(alignment: .leading, spacing: 8) {
@@ -81,7 +81,6 @@ struct PokemonDetailView: View {
                                     Text("\(Double(pokemon.height) / 10, specifier: "%.1f") m")
                                 }
                                 .font(.title3)
-                                .focusable()
                                 
                                 HStack {
                                     Text("Weight:")
@@ -89,9 +88,7 @@ struct PokemonDetailView: View {
                                     Text("\(Double(pokemon.weight) / 10, specifier: "%.1f") kg")
                                 }
                                 .font(.title3)
-                                .focusable()
                             }
-                            
                         }
                     }
                     
@@ -102,7 +99,6 @@ struct PokemonDetailView: View {
                         Text("Base Stats")
                             .font(.title2)
                             .fontWeight(.bold)
-                            .focusable()
                         
                         ForEach(pokemon.stats, id: \.stat.name) { stat in
                             HStack {
@@ -118,19 +114,17 @@ struct PokemonDetailView: View {
                                     .progressViewStyle(LinearProgressViewStyle(tint: .blue))
                                     .frame(maxWidth: .infinity)
                             }
-                            .focusable()
                         }
                     }
+                    .focusable()
                     
                     Divider()
-                        .focusable()
                     
                     // Abilities
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Abilities")
                             .font(.title2)
                             .fontWeight(.bold)
-                            .focusable()
                         
                         ForEach(pokemon.abilities, id: \.slot) { abilitySlot in
                             HStack {
@@ -143,15 +137,14 @@ struct PokemonDetailView: View {
                                         .foregroundColor(.secondary)
                                 }
                             }
-                            .focusable()
                         }
                     }
+                    .focusable()
                 }
             }
             .padding()
         }
         .navigationTitle("Details")
-        .background(Color.gray)
         .onAppear {
             Task {
                 await viewModel.asyncLoadPokemon(id: pokemonId)

@@ -17,11 +17,11 @@ protocol PokemonService {
 
 class PokeService: PokemonService {
     private let session = URLSession.shared
-    private let baseURL = "https://pokeapi.co/api/v2"
+    private let baseURL = "\(Constants.baseURL)/\(Constants.pokemonEndpoint)"
     
     // MARK: - Combine Implementation
     func fetchPokemonList(limit: Int = Constants.fetchLimit, offset: Int = 0) -> AnyPublisher<PokemonListResponse, NetworkError> {
-        guard let url = URL(string: "\(Constants.baseURL)/pokemon?limit=\(limit)&offset=\(offset)") else {
+        guard let url = URL(string: "\(baseURL)/?limit=\(limit)&offset=\(offset)") else {
             return Fail(error: NetworkError.invalidURL)
                 .eraseToAnyPublisher()
         }
@@ -36,7 +36,7 @@ class PokeService: PokemonService {
     }
     
     func fetchPokemon(id: Int) -> AnyPublisher<Pokemon, NetworkError> {
-        guard let url = URL(string: "\(baseURL)/pokemon/\(id)") else {
+        guard let url = URL(string: "\(baseURL)/\(id)") else {
             return Fail(error: NetworkError.invalidURL)
                 .eraseToAnyPublisher()
         }
@@ -52,7 +52,7 @@ class PokeService: PokemonService {
     
     // MARK: - Async/Await Implementation
     func fetchPokemonListAsync(limit: Int = Constants.fetchLimit, offset: Int = 0) async throws -> PokemonListResponse {
-        guard let url = URL(string: "\(baseURL)/pokemon?limit=\(limit)&offset=\(offset)") else {
+        guard let url = URL(string: "\(baseURL)/?limit=\(limit)&offset=\(offset)") else {
             throw NetworkError.invalidURL
         }
         
@@ -65,7 +65,7 @@ class PokeService: PokemonService {
     }
     
     func fetchPokemonAsync(id: Int) async throws -> Pokemon {
-        guard let url = URL(string: "\(baseURL)/pokemon/\(id)") else {
+        guard let url = URL(string: "\(baseURL)/\(id)") else {
             throw NetworkError.invalidURL
         }
         

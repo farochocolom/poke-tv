@@ -45,5 +45,5 @@ struct PokemonCardView: View {
 }
 
 #Preview {
-    PokemonCardView(pokemon: PokemonListItem(name: "Koraidon", url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png"))
+    PokemonCardView(pokemon: PokemonListItem(name: "squirtle", url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png"))
 }
